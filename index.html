@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💰 CAPTAIN AI 숏폼대행 자동현금자판기 스튜디오 | 양철배 공식 본부</title>
+<meta name="description" content="촬영X·편집X 클릭 5번 AI 릴스 기획 + 5단계 자동 영업 + 월 고정 수익 CRM | 캡틴 양철배 공식 AI 숏폼 대행 시스템">
+<meta name="theme-color" content="#f59e0b">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  :root {
+    --bg: #080b12;
+    --bg2: #0f1420;
+    --card: #141b29;
+    --card2: #1b2436;
+    --border: #28344b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --gold: #f59e0b;
+    --gold2: #fbbf24;
+    --red: #ef4444;
+    --green: #10b981;
+    --blue: #3b82f6;
+    --purple: #a855f7;
+    --cyan: #06b6d4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* PWA Top Install Banner */
+  .pwa-banner {
+    background: linear-gradient(90deg, #b45309, #d97706, #b45309);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .pwa-banner button {
+    background: #fff;
+    color: #92400e;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #3b0764 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    backdrop-filter: blur(12px);
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+    font-weight: 900;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 14px rgba(245,158,11,0.4);
+  }
+  .brand h1 { font-size: 18px; font-weight: 900; letter-spacing: -0.3px; }
+  .brand p { font-size: 12px; color: #cbd5e1; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #e2e8f0;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.16); transform: translateY(-1px); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(245,158,11,0.4);
+  }
+
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+
+  /* AI Video Secretary Hero Section */
+  .ai-concierge {
+    background: linear-gradient(135deg, #111827 0%, #1e1b4b 55%, #172554 100%);
+    border: 1px solid rgba(245,158,11,0.35);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 22px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+  }
+  @media (max-width: 768px) {
+    .ai-concierge { grid-template-columns: 1fr; text-align: center; }
+  }
+  .avatar-box {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    margin: 0 auto;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444, #a855f7);
+    box-shadow: 0 0 30px rgba(245,158,11,0.35);
+  }
+  .avatar-box.speaking {
+    animation: pulseRing 1.2s infinite ease-in-out;
+  }
+  @keyframes pulseRing {
+    0%, 100% { box-shadow: 0 0 20px rgba(245,158,11,0.45), 0 0 0 0 rgba(245,158,11,0.5); }
+    50% { box-shadow: 0 0 36px rgba(245,158,11,0.85), 0 0 0 12px rgba(245,158,11,0); }
+  }
+  .avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: #1e293b;
+  }
+  .avatar-box.speaking .avatar-img {
+    animation: talkBounce 0.35s infinite alternate;
+  }
+  @keyframes talkBounce {
+    from { transform: scale(1); }
+    to { transform: scale(1.03); }
+  }
+  .live-pill {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ef4444;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .wave-bars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    margin: 8px 0;
+  }
+  @media (max-width: 768px) {
+    .wave-bars { justify-content: center; }
+  }
+  .wave-bars span {
+    display: inline-block;
+    width: 4px;
+    height: 6px;
+    background: #f59e0b;
+    border-radius: 4px;
+    transition: height 0.15s;
+  }
+  .wave-bars.active span {
+    animation: waveAnim 0.6s infinite ease-in-out;
+  }
+  .wave-bars.active span:nth-child(2) { animation-delay: 0.1s; }
+  .wave-bars.active span:nth-child(3) { animation-delay: 0.2s; }
+  .wave-bars.active span:nth-child(4) { animation-delay: 0.3s; }
+  .wave-bars.active span:nth-child(5) { animation-delay: 0.15s; }
+  .wave-bars.active span:nth-child(6) { animation-delay: 0.25s; }
+  .wave-bars.active span:nth-child(7) { animation-delay: 0.05s; }
+  @keyframes waveAnim {
+    0%, 100% { height: 6px; }
+    50% { height: 22px; }
+  }
+  .subtitle-box {
+    background: rgba(0,0,0,0.45);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: #fef3c7;
+    margin: 10px 0 14px;
+    min-height: 54px;
+    text-align: left;
+  }
+  .voice-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  @media (max-width: 768px) {
+    .voice-btns { justify-content: center; }
+  }
+
+  /* Common Components */
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 960px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .card h2 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h3 {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--gold2);
+  }
+  .kpi-card {
+    background: linear-gradient(145deg, #161f30, #111827);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .kpi-val { font-size: 24px; font-weight: 900; margin-top: 4px; color: var(--gold2); }
+  .kpi-sub { font-size: 11px; color: #cbd5e1; margin-top: 4px; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin: 10px 0 5px;
+  }
+  input, select, textarea {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  textarea { resize: vertical; min-height: 95px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #fff;
+  }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .btn-gold { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 4px 12px rgba(245,158,11,0.3); }
+  .btn-green { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .btn-purple { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+  .btn-red { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-ghost { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #e2e8f0; }
+  .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+  .ref-item {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ref-item:hover, .ref-item.selected {
+    border-color: var(--gold);
+    background: #1f293d;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .b-gold { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .b-red { background: rgba(239,68,68,0.18); color: #f87171; }
+  .b-green { background: rgba(16,185,129,0.18); color: #34d399; }
+  .b-blue { background: rgba(59,130,246,0.18); color: #60a5fa; }
+  .b-purple { background: rgba(168,85,247,0.18); color: #c084fc; }
+
+  .output-box {
+    background: #0a0f1a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px;
+    white-space: pre-wrap;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #e2e8f0;
+    max-height: 460px;
+    overflow-y: auto;
+  }
+
+  /* CRM Table */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th { color: var(--muted); font-weight: 800; font-size: 12px; background: rgba(255,255,255,0.03); }
+
+  .step-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--muted);
+    margin-right: 3px;
+  }
+  .step-dot.done {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+
+  /* Client Landing Page Preview */
+  .landing-frame {
+    background: linear-gradient(180deg, #0b1120 0%, #111827 100%);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 28px 22px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .price-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .price-box.featured {
+    border: 2px solid var(--gold);
+    background: linear-gradient(145deg, rgba(245,158,11,0.12), rgba(239,68,68,0.06));
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #10b981;
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 13px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.45);
+    transition: transform 0.3s ease;
+    z-index: 999;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Client-Only Mode (?mode=client) */
+  body.client-mode header,
+  body.client-mode .pwa-banner,
+  body.client-mode .admin-only {
+    display: none !important;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px 16px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<!-- PWA 1초 설치 배너 -->
+<div class="pwa-banner" id="pwaBanner">
+  <span>📱 CAPTAIN AI 숏폼대행 본부를 홈 화면에 1초 앱으로 설치하고 매일 40만 원 자동 현금 흐름을 관리하세요!</span>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button onclick="installPWA()">⚡ 1초 앱 설치</button>
+    <button onclick="document.getElementById('pwaBanner').style.display='none'" style="background:rgba(0,0,0,0.25);color:#fff;">닫기</button>
+  </div>
+</div>
+
+<!-- 헤더 -->
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">CAPTAIN AI</div>
+      <div>
+        <h1>💰 양철배 캡틴 AI 숏폼대행 자동현금자판기</h1>
+        <p>촬영X · 편집X · 클릭 5번 AI 릴스 기획 + 5단계 자동 영업 + 월 고정 수익 본부</p>
+      </div>
+    </div>
+    <nav class="tabs" id="mainTabs">
+      <button class="tab-btn active" onclick="switchTab('planner', this)">⚡ 클릭5번 AI기획</button>
+      <button class="tab-btn" onclick="switchTab('sales', this)">🧲 자동영업·크몽</button>
+      <button class="tab-btn" onclick="switchTab('senior', this)">👑 시니어 떡상실</button>
+      <button class="tab-btn" onclick="switchTab('landing', this)">🚀 고객신청 페이지</button>
+      <button class="tab-btn" onclick="switchTab('crm', this)">💼 정산CRM·시뮬레이터</button>
+      <button class="tab-btn" onclick="switchTab('guide', this)">📚 영상분석·로드맵</button>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 말하는 AI 영상 안내 비서 (김비서 컨시어지) -->
+  <section class="ai-concierge admin-only" id="conciergeBox">
+    <div class="avatar-box" id="avatarBox">
+      <img src="./assets/avatar_secretary.png" alt="김비서 AI 안내 컨시어지" class="avatar-img"
+           onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%231e293b%22/><text x=%2250%25%22 y=%2254%25%22 font-size=%2274%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>👩‍💼</text></svg>'">
+      <span class="live-pill" id="livePill">🔇 터치 시 AI 음성 안내</span>
+    </div>
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="badge b-gold">🎙️ CAPTAIN 전담 AI 안내 비서</span>
+        <span class="badge b-green">유지비 0원 · 한국어 성우 음성</span>
+        <span class="badge b-purple">대표: 양철배 (CAPTAIN)</span>
+      </div>
+      <div class="wave-bars" id="waveBars">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="subtitle-box" id="subtitleBox">
+        안녕하세요 캡틴! 아래 원터치 버튼을 누르시면 <strong>양철배 캡틴 전용 AI 숏폼대행 자동현금자판기</strong>의 핵심 수익 구조와 실행 방법을 음성으로 바로 브리핑해 드립니다.
+      </div>
+      <div class="voice-btns">
+        <button class="btn btn-gold btn-sm" onclick="playSecretary('intro')">🎙️ 시스템 소개</button>
+        <button class="btn btn-green btn-sm" onclick="playSecretary('pricing')">💰 월 1,000만~5,000만 수익구조</button>
+        <button class="btn btn-blue btn-sm" onclick="playSecretary('ai_system')">⚡ 클릭 5번 AI 기획법</button>
+        <button class="btn btn-purple btn-sm" onclick="playSecretary('senior')">👑 시니어 떡상 전략</button>
+        <button class="btn btn-ghost btn-sm" onclick="stopSecretary()">⏹️ 정지</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 1: 클릭 5번 AI 기획실 ==================== -->
+  <section id="tab-planner" class="panel active">
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="kpi-card">
+        <div class="kpi-label">글로벌 / 국내 숏폼 시장</div>
+        <div class="kpi-val">947조 / 20조</div>
+        <div class="kpi-sub">지금 진입해도 압도적 블루오션</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">촬영 X 대행 (AI기획+편집외주)</div>
+        <div class="kpi-val" style="color:#34d399;">월 100만 원</div>
+        <div class="kpi-sub">광고주 셀카 촬영 → 100% 원격 중개</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">촬영 O 대행 (+1시간 방문촬영)</div>
+        <div class="kpi-val" style="color:#60a5fa;">월 200만 원</div>
+        <div class="kpi-sub">광고주 5명 관리 = 월 1,000만 고정</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">영상 1편 떡상 파급력</div>
+        <div class="kpi-val" style="color:#f87171;">조회 27만 / 문의 400</div>
+        <div class="kpi-sub">효과 본 광고주 90%+ 매달 자동 재계약</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- 왼쪽: 업종별 떡상 레퍼런스 DB + 입력 -->
+      <div class="card">
+        <h2>🔥 1단계: 업종별 떡상 릴스 레퍼런스 DB (클릭 1번)</h2>
+        <label>타깃 업종 선택 (전문직 · 로컬 사장님)</label>
+        <select id="industrySelect" onchange="renderReferences()">
+          <option value="insurance">🛡️ 보험설계사 / 재무설계 (DB 문의 최강)</option>
+          <option value="hospital">🏥 병원 / 치과 / 피부과 / 한의원</option>
+          <option value="lawyer">⚖️ 변호사 / 세무사 / 행정사 (전문직)</option>
+          <option value="beauty">✂️ 미용실 / 헤어샵 / 네일 / 에스테틱</option>
+          <option value="fashion">👗 의류 / 옷가게 / 쇼핑몰</option>
+          <option value="food">🍽️ 맛집 / 카페 / 프랜차이즈</option>
+          <option value="interior">🔨 인테리어 / 방수·시공 / 맥가이버</option>
+          <option value="realestate">🏢 부동산 / 공인중개사</option>
+        </select>
+
+        <div id="refList" style="margin-top:12px;"></div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;">
+        <h3>✍️ 2단계: 우리 광고주 정보 입력 (클릭 2~3번)</h3>
+        <label>참고 릴스 URL 또는 원문 대본 (위 레퍼런스 클릭 시 자동 입력)</label>
+        <textarea id="sourceScript" placeholder="떡상한 인스타 릴스/유튜브 쇼츠 대본이나 URL을 붙여넣으세요..."></textarea>
+
+        <div class="grid-2">
+          <div>
+            <label>광고주 상호 / 원장·대표님 성함</label>
+            <input type="text" id="clientName" value="천안 여우머리 헤어샵 원장님" placeholder="예: 김철수 보험전문가 / 천안 맥가이버">
+          </div>
+          <div>
+            <label>핵심 강점 / 고객 혜택 (무료상담·할인 등)</label>
+            <input type="text" id="clientOffer" value="첫 방문 두피케어 무료 + 1:1 맞춤 디자인" placeholder="예: 무료 보장분석 / 무료 현장견적">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>댓글 유도 키워드 (DM 자동발송용)</label>
+            <input type="text" id="ctaKeyword" value="예약" placeholder="예: 상담, 견적, 자료, 예약">
+          </div>
+          <div>
+            <label>영상 길이 / 톤앤매너</label>
+            <select id="scriptStyle">
+              <option value="hook">강력한 반전 후킹형 (35초 · 댓글 폭발)</option>
+              <option value="expert">전문가 신뢰 정보형 (45초 · 고단가 DB)</option>
+              <option value="story">공감 스토리텔링형 (50초 · 팬덤 형성)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+          <button class="btn btn-gold" onclick="generateAIScript()" style="flex:1;">⚡ 클릭 4번: AI 심층분석 + 맞춤 대본 생성</button>
+          <button class="btn btn-purple" onclick="generateWithOllama()">🦙 로컬 Ollama AI 강화</button>
+        </div>
+      </div>
+
+      <!-- 오른쪽: 생성 결과 -->
+      <div class="card">
+        <h2>🎬 3단계: AI 심층 분석 & 광고주 촬영 지시서</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button class="btn btn-green btn-sm" onclick="copyText('aiScriptOutput', '맞춤 대본이 복사되었습니다!')">📋 대본 전체 복사</button>
+          <button class="btn btn-blue btn-sm" onclick="copyText('shootGuideOutput', '광고주 카톡 촬영 지시서가 복사되었습니다!')">💬 광고주 촬영지시서 복사</button>
+          <button class="btn btn-ghost btn-sm" onclick="downloadScriptTxt()">💾 TXT 저장</button>
+        </div>
+
+        <label>📊 AI 심층 분석 + 맞춤 릴스 촬영 대본</label>
+        <div class="output-box" id="aiScriptOutput">왼쪽에서 업종별 떡상 레퍼런스를 클릭하고 [⚡ AI 심층분석 + 맞춤 대본 생성] 버튼을 누르세요!
+클릭 5번 만에 조회수 20만~50만 구조가 그대로 이식된 우리 광고주 전용 대본이 완성됩니다.</div>
+
+        <label style="margin-top:14px;">📱 광고주에게 카톡으로 그대로 보내는 촬영 지시서 (촬영 X 원격 대행용)</label>
+        <div class="output-box" id="shootGuideOutput" style="max-height:200px;">대본 생성 시 광고주가 집이나 매장에서 3분 만에 셀카로 찍어 보낼 수 있는 카톡 안내문이 자동으로 완성됩니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: 광고주 자동모집 & 5단계 자동영업 ==================== -->
+  <section id="tab-sales" class="panel">
+    <div class="grid-2">
+      <!-- 크몽 상위노출 생성기 -->
+      <div class="card">
+        <h2>🚀 채널 1: 크몽 신규 루키광고 상위노출 패키지</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+          영상 핵심 꿀팁: 크몽 최초 등록 시 <strong>신규 루키 광고(4.5~4.9만 원)</strong>를 활용하면 기존 고수들보다 상단에 압도적으로 노출됩니다. 눈에 확 띄는 썸네일 + 확실한 제안 문구가 승부처입니다.
+        </p>
+        <label>내 대행사 / 브랜드명</label>
+        <input type="text" id="kmongBrand" value="CAPTAIN 양철배 AI 숏폼대행 본부">
+        <div class="grid-2">
+          <div>
+            <label>주력 타깃 업종</label>
+            <input type="text" id="kmongTarget" value="병원·보험·변호사·로컬 사장님">
+          </div>
+          <div>
+            <label>월 대행 단가 (촬영X / 촬영O)</label>
+            <input type="text" id="kmongPrice" value="월 100만 원 / 방문촬영 포함 월 200만 원">
+          </div>
+        </div>
+        <button class="btn btn-gold" style="margin-top:12px;width:100%;" onclick="generateKmongCopy()">✨ 크몽 상위노출 제목 · 썸네일 · 상세페이지 자동 생성</button>
+        <div class="output-box" id="kmongOutput" style="margin-top:12px;max-height:360px;">버튼을 누르면 크몽에 바로 복붙할 수 있는 고전환 상세페이지 원고가 생성됩니다.</div>
+        <button class="btn btn-green btn-sm" style="margin-top:8px;" onclick="copyText('kmongOutput', '크몽 상세페이지 원고가 복사되었습니다!')">📋 크몽 원고 복사</button>
+      </div>
+
+      <!-- 5단계 자동 카톡/문자 추적 시퀀스 -->
+      <div class="card">
+        <h2>🤖 채널 2: AI 5단계 자동 카톡·문자 추적 영업기</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+          문의가 들어오면 AI가 자동으로 제안서 링크를 보내고, <strong>답이 없을 경우 5회까지 자동으로 추적 발송</strong>하여 하루 20~30건 문의 중 5%(하루 1건 = 월 200만 원)를 계약으로 전환합니다.
+        </p>
+        <div class="grid-2">
+          <div>
+            <label>문의 광고주 성함/상호</label>
+            <input type="text" id="leadName" value="김대표님" oninput="renderFollowups()">
+          </div>
+          <div>
+            <label>광고주 업종</label>
+            <input type="text" id="leadBiz" value="보험/재무" oninput="renderFollowups()">
+          </div>
+        </div>
+        <label>내 고객신청 랜딩페이지 링크 (자동 삽입)</label>
+        <input type="text" id="landingUrlInput" value="" oninput="renderFollowups()">
+
+        <div id="followupList" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: 시니어 떡상 채널 스튜디오 ==================== -->
+  <section id="tab-senior" class="panel">
+    <div class="card" style="background:linear-gradient(135deg, #1e1b4b, #31102f);border-color:var(--gold);">
+      <h2>👑 시니어 떡상 역발상 전략: "스크롤이 멈추는 절대 공식"</h2>
+      <p style="font-size:14px;color:#fef3c7;">
+        인스타그램 릴스는 95%가 젊은 사람들입니다. 사람은 예측 가능한 것에 반응하지 않습니다.
+        <strong>젊은 층 일색인 피드에 시니어 대표님이 등장하는 순간 시청자의 손가락이 멈춥니다!</strong>
+        검증된 50만 떡상 대본을 핸드폰 거치대에 세워두고 그대로 읽기만 해도 팔로워 15만, 대기업(올리브영 등) 협찬, 고구마·특산물·내 상품 완판이 현실이 됩니다.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>🎯 시니어 원클릭 떡상 주제 선택</h2>
+        <div class="ref-item" onclick="loadSeniorScript('health')">
+          <span class="badge b-red">조회 42만 모델</span> <strong>🦷 치과/건강 꿀팁 ("원장님께 요청하는 법 / 입냄새 3초 해결")</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">영상 속 실제 올리브영 선크림 협찬을 부른 시니어 15만 팔로워 모델!</div>
+        </div>
+        <div class="ref-item" onclick="loadSeniorScript('wisdom')">
+          <span class="badge b-gold">조회 58만 모델</span> <strong>💼 25년 인생·재테크·사업 노하우 ("젊은 시절 이것만 알았어도")</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">캡틴 양철배 대표님의 25년 외환·프로그램 경력과 100% 찰떡궁합!</div>
+        </div>
+        <div class="ref-item" onclick="loadSeniorScript('sell')">
+          <span class="badge b-green">완판 수익 모델</span> <strong>🍠 내 상품 / 지역 특산물 / 제휴상품 직접 추천 ("제가 직접 써봤습니다")</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">신뢰도 높은 시니어의 한마디 = 구매 전환율 3배 폭증!</div>
+        </div>
+        <div class="ref-item" onclick="loadSeniorScript('ai')">
+          <span class="badge b-purple">최신 트렌드</span> <strong>🤖 "60대도 AI로 클릭 5번 만에 월세 버는 법" (시니어 AI 선구자)</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">가장 강력한 반전 매력! 댓글·저장·공유 폭발 포맷</div>
+        </div>
+
+        <label style="margin-top:14px;">출연자 호칭 / 캐릭터명</label>
+        <input type="text" id="seniorName" value="캡틴 양철배">
+      </div>
+
+      <div class="card">
+        <h2>📜 시니어 셀카 3분 촬영 대본 & 체크리스트</h2>
+        <button class="btn btn-gold btn-sm" style="margin-bottom:10px;" onclick="copyText('seniorScriptOut', '시니어 대본이 복사되었습니다!')">📋 대본 복사</button>
+        <div class="output-box" id="seniorScriptOut">왼쪽에서 시니어 떡상 주제를 클릭하면 핸드폰 거치대에 세워두고 바로 읽을 수 있는 큰 글씨 30초 대본이 생성됩니다.</div>
+        <div style="margin-top:14px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:12px;padding:12px;font-size:13px;">
+          <strong>✅ 시니어 3분 셀카 촬영 4원칙</strong><br>
+          1. 창가 자연광 정면 배치 (조명비 0원, 얼굴 화사하게)<br>
+          2. 핸드폰 눈높이 세로(9:16) 거치 — 렌즈 바로 아래 대본 띄우기<br>
+          3. 첫 문장 3초는 또박또박·자신감 있게 ("제가 25년 동안...")<br>
+          4. 말 버벅여도 멈추지 말고 끝까지 읽기 (컷 편집으로 10초 완성)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: 광고주용 원클릭 신청 랜딩페이지 ==================== -->
+  <section id="tab-landing" class="panel">
+    <div class="card admin-only">
+      <h2>🛠️ 고객 전달용 원클릭 제안·신청 페이지 설정</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+        문의 온 광고주에게 카톡으로 보낼 <strong>전용 제안서 링크</strong>입니다. 아래 링크를 복사해서 보내면 관리자 메뉴 없이 깔끔한 <strong>고객 신청 페이지</strong>만 열립니다!
+      </p>
+      <div class="grid-3">
+        <div>
+          <label>대표자 / 대행사명</label>
+          <input type="text" id="cfgAgency" value="CAPTAIN 양철배 AI 숏폼대행 본부" oninput="updateLandingPreview()">
+        </div>
+        <div>
+          <label>상담 전화번호</label>
+          <input type="text" id="cfgPhone" value="010-0000-0000" oninput="updateLandingPreview()">
+        </div>
+        <div>
+          <label>카카오톡 오픈채팅 / 상담 링크</label>
+          <input type="text" id="cfgKakao" value="https://open.kakao.com/" oninput="updateLandingPreview()">
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn btn-gold" onclick="copyClientLandingLink()">🔗 고객 전용 신청 링크 복사 (?mode=client)</button>
+        <button class="btn btn-blue" onclick="saveLandingConfig()">💾 내 연락처·브랜드 영구 저장</button>
+      </div>
+    </div>
+
+    <!-- 실제 고객에게 보여지는 랜딩페이지 -->
+    <div class="landing-frame" id="clientLandingBox">
+      <div style="text-align:center;margin-bottom:24px;">
+        <span class="badge b-gold" style="font-size:12px;padding:5px 12px;">🔥 2026 전문직 · 사장님 매출 폭발 프로젝트</span>
+        <h1 style="font-size:26px;font-weight:900;margin:12px 0 8px;line-height:1.3;">
+          전단지 돌리던 시대는 끝났습니다.<br>
+          <span style="color:var(--gold2);">릴스 영상 하나로 문의 400건</span>을 만듭니다.
+        </h1>
+        <p style="color:#cbd5e1;font-size:14px;" id="lpAgencyDesc">CAPTAIN 양철배 AI 숏폼대행 본부 · 검증된 50만 떡상 알고리즘 100% 이식</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:22px;">
+        <div class="kpi-card" style="text-align:center;">
+          <div class="kpi-val">27만+</div>
+          <div class="kpi-label">검증된 떡상 조회수</div>
+        </div>
+        <div class="kpi-card" style="text-align:center;">
+          <div class="kpi-val" style="color:#34d399;">400건+</div>
+          <div class="kpi-label">단일 영상 고객 문의</div>
+        </div>
+        <div class="kpi-card" style="text-align:center;">
+          <div class="kpi-val" style="color:#60a5fa;">92%</div>
+          <div class="kpi-label">광고주 매달 재계약률</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="price-box">
+          <span class="badge b-green">가성비 원격 플랜</span>
+          <h3 style="font-size:18px;margin-top:8px;color:#fff;">📱 스탠다드 (기획 + 편집)</h3>
+          <div style="font-size:28px;font-weight:900;color:#34d399;margin:8px 0;">월 100만 원</div>
+          <ul style="font-size:13px;color:#cbd5e1;padding-left:18px;line-height:1.8;">
+            <li>업종별 떡상 알고리즘 AI 심층 분석</li>
+            <li>맞춤 촬영 대본 + 3분 셀카 촬영 가이드</li>
+            <li>고전환 숏폼 컷편집 · 자막 · 효과 풀세팅</li>
+            <li>댓글 DM 자동 문의 유도 장치 설계</li>
+          </ul>
+        </div>
+        <div class="price-box featured">
+          <span class="badge b-gold">👑 가장 인기 · 원스톱</span>
+          <h3 style="font-size:18px;margin-top:8px;color:#fff;">🎬 프리미엄 올인원 (방문촬영 포함)</h3>
+          <div style="font-size:28px;font-weight:900;color:var(--gold2);margin:8px 0;">월 200만 원</div>
+          <ul style="font-size:13px;color:#fef3c7;padding-left:18px;line-height:1.8;">
+            <li>스탠다드 전 항목 100% 포함</li>
+            <li><strong>월 1회 현장 방문 1시간 집중 촬영</strong></li>
+            <li>현장 연기·멘트 1:1 디렉팅 (초보 OK)</li>
+            <li>계정 브랜딩 · 프로필 전환율 최적화</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 신청 폼 -->
+      <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:16px;padding:18px;">
+        <h3 style="text-align:center;margin-bottom:12px;">📩 무료 떡상 대본 1편 + 릴스 대행 상담 신청</h3>
+        <div class="grid-2">
+          <input type="text" id="inqName" placeholder="대표님 성함 / 상호명">
+          <input type="text" id="inqBiz" placeholder="업종 (예: 보험, 병원, 미용실, 맛집)">
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <input type="text" id="inqPhone" placeholder="연락처 (010-0000-0000)">
+          <select id="inqPlan">
+            <option value="100">스탠다드 (월 100만 원 · 기획+편집)</option>
+            <option value="200">프리미엄 (월 200만 원 · 방문촬영 포함)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          <button class="btn btn-gold" style="flex:1;padding:13px;" onclick="submitClientInquiry()">🚀 릴스 대행 신청하기 (즉시 접수)</button>
+          <a id="lpKakaoBtn" href="https://open.kakao.com/" target="_blank" class="btn btn-green" style="text-decoration:none;padding:13px 18px;">💬 카톡 바로 상담</a>
+          <a id="lpPhoneBtn" href="tel:01000000000" class="btn btn-blue" style="text-decoration:none;padding:13px 18px;">📞 전화 문의</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: 정산 CRM & 수익 시뮬레이터 ==================== -->
+  <section id="tab-crm" class="panel">
+    <!-- 수익 시뮬레이터 -->
+    <div class="card">
+      <h2>🧮 월 고정 현금흐름 수익 시뮬레이터 (일당 40만 → 월 5,000만)</h2>
+      <div class="grid-4">
+        <div>
+          <label>촬영 X 광고주 수 (월 100만)</label>
+          <input type="number" id="simNoShoot" value="4" min="0" max="100" oninput="calcSim()">
+        </div>
+        <div>
+          <label>촬영 O 광고주 수 (월 200만)</label>
+          <input type="number" id="simShoot" value="4" min="0" max="100" oninput="calcSim()">
+        </div>
+        <div>
+          <label>편집 외주비 비율 (%)</label>
+          <input type="number" id="simOutsource" value="25" min="0" max="80" oninput="calcSim()">
+        </div>
+        <div>
+          <label>부가수익 (시니어/레퍼런스 만원)</label>
+          <input type="number" id="simExtra" value="100" min="0" max="5000" oninput="calcSim()">
+        </div>
+      </div>
+      <div class="grid-4" style="margin-top:14px;">
+        <div class="kpi-card">
+          <div class="kpi-label">월 총 매출</div>
+          <div class="kpi-val" id="simGross">1,300만 원</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">편집 외주비 지출</div>
+          <div class="kpi-val" style="color:#f87171;" id="simCost">-300만 원</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">캡틴 월 순수익</div>
+          <div class="kpi-val" style="color:#34d399;" id="simNet">1,000만 원</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">환산 일당 (30일 기준)</div>
+          <div class="kpi-val" style="color:#60a5fa;" id="simDaily">33만 원 / 일</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 광고주 CRM -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">💼 광고주 계약 · 5단계 팔로업 · 월 정산 CRM</h2>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-green btn-sm" onclick="exportCRM()">📥 엑셀(CSV) 내보내기</button>
+          <button class="btn btn-gold btn-sm" onclick="addSampleLead()">➕ 신규 광고주 등록</button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:14px;">
+        <input type="text" id="crmName" placeholder="광고주 상호/성함">
+        <input type="text" id="crmBiz" placeholder="업종 (예: 보험, 치과, 미용실)">
+        <select id="crmPlan">
+          <option value="100">촬영X 월 100만 원</option>
+          <option value="200">촬영O 월 200만 원</option>
+        </select>
+        <select id="crmStatus">
+          <option value="문의접수">문의접수</option>
+          <option value="추적중">5회 추적중</option>
+          <option value="계약완료">계약완료 (입금)</option>
+          <option value="재계약">VIP 매달 재계약</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>광고주</th>
+              <th>업종</th>
+              <th>패키지</th>
+              <th>5회 자동추적 (클릭체크)</th>
+              <th>상태</th>
+              <th>관리</th>
+            </tr>
+          </thead>
+          <tbody id="crmTableBody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px;text-align:right;font-size:15px;font-weight:900;color:var(--gold2);" id="crmTotalBar"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: 영상 핵심 해부 & 로드맵 ==================== -->
+  <section id="tab-guide" class="panel">
+    <div class="card">
+      <h2>📚 원본 유튜브 영상 완전 해부 (LTX4y3Wl6IY)</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">
+        분석 원본: <em>"만원을 넣으면 10만원이 나옵니다" 촬영x, 편집x, 영상x 일당 40만원 자동현금자판기 (초월스토리 · 김해준 대표)</em>
+      </p>
+      <div class="grid-2">
+        <div class="price-box">
+          <h3>💎 핵심 비즈니스 구조 (부동산 중개 모델)</h3>
+          <ul style="font-size:13.5px;color:#e2e8f0;padding-left:18px;line-height:1.9;">
+            <li><strong>무재고 · 무점포 · 무자격증</strong>: 노트북/핸드폰 1대로 광고주(사장님·전문직)와 숏폼 제작을 중개.</li>
+            <li><strong>편집 노예 탈출</strong>: 직접 하루 종일 편집하지 않고 AI 기획 + 편집 외주(건당 2~3만 원) 활용.</li>
+            <li><strong>매출 인증 구조</strong>: 월 총 결제 7,600만 − 편집 외주 1,900만 = <strong>월 순수익 5,600만 원</strong>.</li>
+            <li><strong>재계약의 비밀</strong>: 영상 1편이 27만 조회·댓글 400개 문의가 터지면 광고주가 알아서 매달 200만 원씩 자동 연장.</li>
+          </ul>
+        </div>
+        <div class="price-box">
+          <h3>🪜 단계별 수익화 사다리 (누구나 바로 시작)</h3>
+          <ul style="font-size:13.5px;color:#e2e8f0;padding-left:18px;line-height:1.9;">
+            <li><strong>1단계 (소액 확실 수익)</strong>: 레퍼런스 링크 수집 외주(월 100만) / 숏폼 컷편집 하루 3~5건(월 200만).</li>
+            <li><strong>2단계 (원격 중개)</strong>: AI 기획 + 편집 외주 + 광고주 셀카 촬영 → <strong>건당 월 100만 원</strong>.</li>
+            <li><strong>3단계 (고단가 확장)</strong>: 월 1회 1시간 방문 촬영 추가 → <strong>건당 월 200만 원 (5명 = 월 1,000만)</strong>.</li>
+            <li><strong>4단계 (시니어 자체 채널)</strong>: 시니어 직접 출연 릴스 → 스크롤 멈춤 효과로 팔로워 15만 + 협찬·판매.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>✅ 캡틴 오늘 바로 실행하는 5단계 체크리스트</h2>
+      <div style="display:grid;gap:10px;font-size:14px;">
+        <label style="display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;">
+          <input type="checkbox" style="width:18px;height:18px;"> 1. [고객신청 페이지] 탭에서 캡틴 연락처·카톡 오픈채팅 링크 저장하기
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;">
+          <input type="checkbox" style="width:18px;height:18px;"> 2. [클릭5번 AI기획] 탭에서 천안·충남 주력 업종(병원·미용실·보험·시공) 샘플 대본 3편 뽑아두기
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;">
+          <input type="checkbox" style="width:18px;height:18px;"> 3. [자동영업·크몽] 탭 원고로 크몽 서비스 등록 + 신규 루키 광고(4.5~4.9만 원) 세팅하기
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;">
+          <input type="checkbox" style="width:18px;height:18px;"> 4. 기존 캡틴 거래처(여우머리 헤어샵·천안 맥가이버·병원 영업 리스트)에 [고객신청 페이지] 링크 1차 발송하기
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;">
+          <input type="checkbox" style="width:18px;height:18px;"> 5. [시니어 떡상실] 대본으로 캡틴 본인 시니어 릴스 1편 촬영해 자체 브랜딩 채널 가동하기
+        </label>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <strong>💰 CAPTAIN AI 숏폼대행 자동현금자판기 스튜디오</strong> | 대표: 양철배 (CAPTAIN) × 김비서 AI 자동화 본부<br>
+  유지비 0원 · 정식 PWA 1초 설치 · 평생 무료 영구 배포 시스템
+</footer>
+
+<div id="toast">복사 완료!</div>
+
+<script>
+// ==================== 1. 말하는 AI 안내 비서 (edge-tts MP3 + Web Speech 폴백) ====================
+const VOICE_SCRIPTS = {
+  intro: {
+    file: './assets/intro.mp3',
+    text: '안녕하세요! 캡틴 양철배 대표님의 AI 숏폼대행 자동현금자판기 공식 본부에 오신 것을 환영합니다. 촬영과 편집 부담 없이 클릭 다섯 번으로 떡상 대본을 뽑고, AI가 자동으로 광고주를 영업해 월 고정 수익을 만드는 차세대 숏폼 대행 시스템입니다.'
+  },
+  pricing: {
+    file: './assets/pricing.mp3',
+    text: '수익 구조는 아주 간단합니다. 광고주가 직접 촬영하고 AI 기획과 편집만 대행하면 건당 월 100만 원, 한 시간 방문 촬영을 추가하면 월 200만 원의 고정 수익이 발생합니다. 광고주 다섯 분만 관리해도 매달 1,000만 원의 자동 현금 흐름이 완성됩니다.'
+  },
+  ai_system: {
+    file: './assets/ai_system.mp3',
+    text: '클릭 다섯 번 AI 기획실에서는 보험, 병원, 변호사, 미용실 등 업종별 조회수 50만 떡상 릴스 대본을 원클릭으로 분석해 우리 광고주 맞춤 대본으로 바꿔 드립니다. 여기에 5단계 자동 카톡 추적 영업으로 문의 고객을 놓치지 않고 계약으로 연결합니다.'
+  },
+  senior: {
+    file: './assets/senior.mp3',
+    text: '시니어 대표님들도 걱정 마세요! 젊은 층 일색인 인스타그램 릴스에 시니어가 등장하면 시청자의 손가락이 멈춥니다. 검증된 인기 대본을 그대로 읽고 찍기만 해도 팔로워와 브랜드 협찬, 제품 판매 수익이 자연스럽게 따라옵니다.'
+  }
+};
+
+let currentAudio = null;
+
+function setSpeakingUI(active, subtitle) {
+  const av = document.getElementById('avatarBox');
+  const wb = document.getElementById('waveBars');
+  const pill = document.getElementById('livePill');
+  if (subtitle) document.getElementById('subtitleBox').innerText = subtitle;
+  if (active) {
+    av.classList.add('speaking');
+    wb.classList.add('active');
+    pill.innerText = '🔴 LIVE 음성 브리핑 중';
+  } else {
+    av.classList.remove('speaking');
+    wb.classList.remove('active');
+    pill.innerText = '🔇 터치 시 AI 음성 안내';
+  }
+}
+
+function stopSecretary() {
+  if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; currentAudio = null; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  setSpeakingUI(false);
+}
+
+function playSecretary(key) {
+  stopSecretary();
+  const item = VOICE_SCRIPTS[key];
+  if (!item) return;
+  setSpeakingUI(true, item.text);
+  const audio = new Audio(item.file);
+  currentAudio = audio;
+  audio.onended = () => setSpeakingUI(false);
+  audio.onerror = () => {
+    // Web Speech API fallback (for local file:// or offline)
+    if ('speechSynthesis' in window) {
+      const utter = new SpeechSynthesisUtterance(item.text);
+      utter.lang = 'ko-KR';
+      utter.rate = 1.05;
+      utter.onend = () => setSpeakingUI(false);
+      window.speechSynthesis.speak(utter);
+    } else {
+      setSpeakingUI(false);
+    }
+  };
+  audio.play().catch(() => audio.onerror());
+}
+
+// ==================== 2. 탭 전환 & 고객 전용 모드 ====================
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function copyText(elId, msg) {
+  const text = document.getElementById(elId).innerText;
+  navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast(msg);
+  });
+}
+
+// ==================== 3. 업종별 떡상 레퍼런스 DB & AI 대본 생성 ====================
+const REF_DB = {
+  insurance: [
+    { views: '48만 조회', comments: '댓글 412개', title: '사회초년생 연금저축·IRP 가입하라는 영상, 절대 그대로 믿지 마세요', script: '사회 초년생들한테 연금저축 IRP 가입하라는 영상 엄청 많이 뜨죠? 근데 이거 모르고 가입하면 세금 폭탄 맞고 중도해지 때 피눈물 납니다. 딱 30초만 보세요. 첫째, 연봉 5500 이하는 세액공제율이 다르기 때문에 납입 한도를 먼저 계산해야 합니다. 둘째, 묶이는 돈이라 비상금 없이 넣으면 100% 해지합니다. 본인 연봉에 딱 맞는 절세 설계표, 댓글에 [상담] 남기시면 무료로 보내드립니다.' },
+    { views: '31만 조회', comments: '댓글 285개', title: '실손보험 청구할 때 이 서류 하나 빼먹으면 수십만 원 손해봅니다', script: '병원 갔다 와서 실손보험 청구하실 때 영수증만 찍어 보내시죠? 그러다 매년 수십만 원씩 그냥 버리고 계십니다. 반드시 챙겨야 할 서류 2가지, 지금 저장해두세요. 첫째 진료비 세부내역서, 둘째 약제비 영수증입니다. 특히 도수치료나 비급여 검사는 의사 소견서 한 줄이 핵심입니다. 놓친 보험금 3년치 환급 체크리스트, 댓글에 [환급] 남겨주세요.' }
+  ],
+  hospital: [
+    { views: '52만 조회', comments: '댓글 530개', title: '치과 원장님께 이것만 요청하세요 — 스케일링·입냄새 3초 해결법', script: '치과 가셨을 때 원장님께 꼭 요청해야 하는 3가지 알려드립니다. 첫째, 입냄새가 계속 난다면 단순 양치 문제가 아니라 잇몸 속 치석 때문입니다. 둘째, 점심에 먹은 김치찌개 냄새가 안 가신다면 혀클리너와 치간칫솔 사이즈를 꼭 물어보세요. 셋째, 1년에 한 번 건강보험 적용 스케일링 놓치면 5만 원 손해입니다. 댓글에 [치과] 남기시면 자가진단표 보내드립니다.' },
+    { views: '39만 조회', comments: '댓글 310개', title: '피부과 원장이 절대 돈 안 쓰는 시술 vs 효과 200% 시술 3가지', script: '피부과 가면 수백만 원짜리 패키지 권유받고 고민되시죠? 피부과 원장인 제가 솔직히 말씀드립니다. 내 피부 타입 모르고 유행하는 레이저부터 맞으면 오히려 예민해집니다. 30~50대 탄력과 잡티는 순서가 핵심입니다. 내 피부에 딱 맞는 가성비 시술 순서표, 댓글에 [피부] 남기시면 바로 보내드립니다.' }
+  ],
+  lawyer: [
+    { views: '44만 조회', comments: '댓글 390개', title: '전세보증금 안 돌려주는 집주인, 내용증명보다 먼저 해야 할 단 한 가지', script: '전세 만기인데 집주인이 다음 세입자 구해야 돈을 준다고 버티나요? 절대 그냥 이사 나가시면 안 됩니다. 이사 나가는 순간 대항력이 사라져 보증금을 날릴 수 있습니다. 무조건 임차권등기명령부터 신청하시고, 이 문자 한 통을 증거로 남기셔야 합니다. 법원 제출용 문자 템플릿, 댓글에 [전세] 남기시면 무료로 드립니다.' }
+  ],
+  beauty: [
+    { views: '29만 조회', comments: '댓글 260개', title: '4050 중년 여성 10살 어려 보이는 단발·펌, 딱 이 길이만 피하세요', script: '미용실 가서 머리 했는데 오히려 나이 들어 보였던 적 있으시죠? 얼굴형보다 중요한 게 바로 턱선과 볼륨 위치입니다. 정수리 볼륨이 죽고 턱선에서 무겁게 떨어지면 얼굴이 길어 보입니다. 딱 2cm만 레이어드 컷으로 살려주면 10년은 젊어 보입니다. 내 얼굴형 맞춤 헤어 스타일북, 댓글에 [예약] 남겨주세요!' }
+  ],
+  fashion: [
+    { views: '26만 조회', comments: '댓글 198개', title: '뱃살·팔뚝살 완벽 커버하는 3만원대 코디, 이 핏만 고르세요', script: '옷장 앞에 서면 입을 옷이 없어서 고민이시죠? 비싼 명품보다 중요한 건 딱 3가지 라인입니다. 첫째, 어깨선이 살짝 떨어지는 세미 오버핏, 둘째, 허리선은 높게 잡는 하이웨이스트, 셋째, 시선을 위로 올리는 브이넥! 지금 바로 입어도 5kg 빠져 보이는 코디 링크, 댓글에 [코디] 남기시면 DM으로 보내드립니다.' }
+  ],
+  food: [
+    { views: '61만 조회', comments: '댓글 470개', title: '사장님이 미쳤어요! 천안에서 줄 서서 먹는 진짜 가성비 숨은 맛집', script: '요즘 외식비 너무 비싸서 놀라셨죠? 여기는 진짜 사장님이 남는 게 있나 싶을 정도로 퍼줍니다. 주문 즉시 바로 구워내는 불향에 밑반찬만 8가지, 거기에 후식까지 무료! 주말엔 웨이팅 필수라 평일 오픈런 추천합니다. 위치와 무료 음료 쿠폰, 댓글에 [맛집] 남기시면 바로 보내드립니다.' }
+  ],
+  interior: [
+    { views: '37만 조회', comments: '댓글 340개', title: '비 새는 옥상·외벽 누수, 업자한테 300만 원 바가지 안 쓰는 법', script: '집에 물이 새서 견적 받았는데 업체마다 50만 원에서 300만 원까지 천차만별이죠? 현장 20년 전문가가 딱 알려드립니다. 원인 탐지 없이 무조건 방수 페인트만 바르면 내년 장마에 100% 다시 샙니다. 시공 전 반드시 확인해야 할 3가지 체크리스트, 댓글에 [견적] 남기시면 무료로 보내드립니다.' }
+  ],
+  realestate: [
+    { views: '33만 조회', comments: '댓글 275개', title: '지금 전세·월세 계약할 때 특약 1줄 안 넣으면 보증금 떼입니다', script: '부동산 계약서 도장 찍기 전에 딱 10초만 확인하세요. 이 특약 한 줄이 내 전 재산을 지킵니다. "임대인은 잔금 익일까지 근저당 등 권리변동을 발생시키지 않는다." 이 문장 없으면 계약 당일 대출 끼고 집 넘겨도 못 막습니다. 필수 안전 특약 5가지 모음집, 댓글에 [특약] 남겨주세요.' }
+  ]
+};
+
+function renderReferences() {
+  const ind = document.getElementById('industrySelect').value;
+  const list = REF_DB[ind] || [];
+  const box = document.getElementById('refList');
+  box.innerHTML = list.map((item, idx) => `
+    <div class="ref-item ${idx===0?'selected':''}" onclick="selectRef('${ind}', ${idx}, this)">
+      <div style="display:flex;gap:6px;margin-bottom:5px;">
+        <span class="badge b-red">🔥 ${item.views}</span>
+        <span class="badge b-green">💬 ${item.comments}</span>
+      </div>
+      <strong style="font-size:14px;">${item.title}</strong>
+    </div>
+  `).join('');
+  if (list[0]) document.getElementById('sourceScript').value = list[0].script;
+}
+
+function selectRef(ind, idx, el) {
+  document.querySelectorAll('#refList .ref-item').forEach(x => x.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('sourceScript').value = REF_DB[ind][idx].script;
+  showToast('떡상 레퍼런스 대본이 자동 입력되었습니다!');
+}
+
+function generateAIScript() {
+  const src = document.getElementById('sourceScript').value.trim();
+  const client = document.getElementById('clientName').value.trim() || '대표님';
+  const offer = document.getElementById('clientOffer').value.trim() || '무료 1:1 맞춤 상담';
+  const cta = document.getElementById('ctaKeyword').value.trim() || '상담';
+  const style = document.getElementById('scriptStyle').value;
+  if (!src) { showToast('참고 대본이나 URL을 먼저 입력하세요!'); return; }
+
+  const styleTag = style === 'hook' ? '강력한 반전 후킹형 (35초)' : style === 'expert' ? '전문가 신뢰 정보형 (45초)' : '공감 스토리텔링형 (50초)';
+  const sentences = src.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const hook = sentences[0] || src.slice(0, 60);
+  const body = sentences.slice(1, -1).join('\n') || src;
+
+  const fullScript = `========================================
+📊 [CAPTAIN AI 심층 분석 리포트]
+========================================
+• 포맷: ${styleTag}
+• 적용 광고주: ${client}
+• 후킹 전략: 기존 상식을 뒤집는 첫 3초 경고/호기심 유발 → 이탈률 65% 감소
+• 전환 장치: 댓글 키워드 [${cta}] 입력 시 자동 DM 발송 → DB 문의 400건 구조
+
+========================================
+🎬 [맞춤 릴스 촬영 대본 — 그대로 읽기만 하세요]
+========================================
+[00~03초 | 🔥 시선 강탈 후킹 (화면 상단 대형 노랑 자막)]
+"${hook}"
+👉 (카메라 정면 응시, 손가락으로 화면 가리키며 단호하게)
+
+[04~12초 | ⚠️ 문제 제기 & 공감]
+"안녕하세요, ${client}입니다. 현장에서 수많은 고객분들을 만나보면, 딱 이 한 가지를 몰라서 시간과 돈을 두 배로 쓰시는 경우가 정말 많습니다."
+
+[13~28초 | 💡 핵심 해결책 (저장 유도 구간)]
+"${body}"
+👉 (핵심 키워드 3가지를 화면 중앙에 1, 2, 3 번호 자막으로 빠르게 띄우기)
+
+[29~38초 | 🎁 강력한 혜택 & 댓글 DM 유도 (전환 핵심)]
+"지금 영상 보고 오신 분들께만 [${offer}] 혜택을 특별히 챙겨드리고 있습니다.
+지금 바로 댓글에 [${cta}] 두 글자만 남겨주시면, 제가 직접 정리한 핵심 가이드와 신청 링크를 DM으로 바로 보내드리겠습니다!
+나중에 찾으려면 안 보이니 오른쪽 [저장] 버튼 꼭 눌러두세요!"
+
+========================================
+#️⃣ 추천 해시태그
+#${client.replace(/\s+/g,'')} #숏폼마케팅 #릴스추천 #꿀팁 #${cta}`;
+
+  const shootGuide = `[${client}님, 이번 주 떡상 릴스 촬영 가이드입니다 🎬]
+
+대표님 안녕하세요! CAPTAIN AI 숏폼대행 본부입니다.
+조회수 30~50만 떡상 구조를 그대로 분석해 대표님 맞춤 대본을 완성했습니다!
+
+📱 3분 촬영 방법 (핸드폰 1대면 끝!)
+1. 밝은 곳(창가/조명 앞)에서 핸드폰을 세로(9:16)로 거치해 주세요.
+2. 아래 대본을 한 문장씩 편하게 읽고 찍어주시면 됩니다. (말 실수하셔도 멈추지 말고 다시 읽으시면 저희가 깔끔하게 컷편집합니다!)
+3. 촬영 완료 후 이 카톡방으로 원본 영상만 톡! 보내주세요.
+
+👉 대본 요약:
+- 첫 마디: "${hook}"
+- 마무리: "댓글에 [${cta}] 남겨주시면 [${offer}] 바로 보내드립니다!"
+
+원본 보내주시면 24시간 내로 고전환 자막·효과 입혀서 완성본 전달드리겠습니다! 😊`;
+
+  document.getElementById('aiScriptOutput').innerText = fullScript;
+  document.getElementById('shootGuideOutput').innerText = shootGuide;
+  showToast('⚡ 클릭 5번 AI 맞춤 대본 & 촬영 지시서 완성!');
+}
+
+async function generateWithOllama() {
+  const src = document.getElementById('sourceScript').value.trim();
+  const client = document.getElementById('clientName').value.trim() || '대표님';
+  const offer = document.getElementById('clientOffer').value.trim();
+  const cta = document.getElementById('ctaKeyword').value.trim() || '상담';
+  const out = document.getElementById('aiScriptOutput');
+  out.innerText = '🦙 로컬 무료 AI (Ollama qwen2.5:3b)로 심층 리라이팅 중... (토큰 0원)';
+  try {
+    const res = await fetch('http://localhost:11434/api/generate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'qwen2.5:3b',
+        stream: false,
+        prompt: `당신은 월 5,000만 원을 버는 1타 인스타그램 릴스 숏폼 대행 기획자입니다.\n아래 참고 떡상 대본을 [${client}] 광고주에 맞게 35초 릴스 대본으로 리라이팅하세요.\n핵심 혜택: ${offer}\n댓글 유도 키워드: ${cta}\n\n[참고 대본]\n${src}\n\n[출력 형식]\n1. 3초 후킹 분석\n2. 시간대별 촬영 대본 (0~3초 / 4~15초 / 16~28초 / 29~35초 CTA)\n3. 추천 자막 3줄`
+      })
+    });
+    const data = await res.json();
+    if (data.response) {
+      out.innerText = '🦙 [로컬 Ollama AI 무료 생성 결과]\n\n' + data.response;
+      showToast('🦙 로컬 Ollama AI 리라이팅 완료 (비용 0원)!');
+    } else {
+      throw new Error('empty');
+    }
+  } catch (e) {
+    generateAIScript();
+    showToast('Ollama 미연결 상태 → 내장 초고속 AI 엔진으로 즉시 생성했습니다!');
+  }
+}
+
+function downloadScriptTxt() {
+  const txt = document.getElementById('aiScriptOutput').innerText + '\n\n' + document.getElementById('shootGuideOutput').innerText;
+  const blob = new Blob([txt], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'CAPTAIN_AI_릴스대본.txt';
+  a.click();
+}
+
+// ==================== 4. 크몽 상세페이지 & 5단계 자동 추적 영업기 ====================
+function generateKmongCopy() {
+  const brand = document.getElementById('kmongBrand').value.trim();
+  const target = document.getElementById('kmongTarget').value.trim();
+  const price = document.getElementById('kmongPrice').value.trim();
+
+  const copy = `🔥 [크몽 상위노출 제목]
+"영상 1편으로 문의 400건" ${target} 전용 AI 떡상 릴스·숏폼 기획+편집+촬영 대행
+
+🎨 [눈에 확 띄는 썸네일 문구 3줄]
+• 상단 빨강 배지: 27만 조회 · 400건 DB 폭발
+• 중앙 대형 글씨: 전단지 끝! 릴스로 고객이 줄 섭니다
+• 하단 골드 강조: AI 기획 + 편집 + 1시간 방문촬영 원스톱
+
+========================================
+📌 [크몽 상세페이지 복붙 원고]
+========================================
+안녕하세요, ${brand}입니다.
+
+아직도 비싼 전단지, 효과 없는 블로그 체험단에 돈 버리고 계신가요?
+요즘 고객은 인스타그램 릴스 30초 영상 하나로 결정합니다.
+
+✅ 왜 ${brand}인가요?
+1. 감으로 만들지 않습니다. 업종별 20만~50만 떡상 레퍼런스를 AI로 심층 분석해 검증된 구조만 이식합니다.
+2. 대표님은 딱 3분만 투자하세요. 저희가 보내드리는 대본만 읽고 찍어주시면 컷편집·자막·전환장치까지 100% 완성합니다.
+3. 촬영이 부담스러우신가요? 월 1회 1시간 방문 촬영 + 현장 1:1 디렉팅까지 책임집니다.
+
+💰 투명한 월 대행 패키지 (${price})
+• STANDARD (월 100만 원): AI 떡상 기획 + 맞춤 대본 + 고전환 편집 + 댓글 DM 유도 세팅
+• PREMIUM (월 200만 원): STANDARD 전체 + 월 1회 방문 촬영(1시간) + 계정 브랜딩
+
+🎁 [신규 루키 오픈 이벤트]
+지금 문의 주시는 선착순 3분께 대표님 업종 맞춤형 [떡상 릴스 대본 1편]을 무료로 기획해 드립니다!
+지금 바로 [문의하기] 버튼을 눌러 업종만 알려주세요!`;
+
+  document.getElementById('kmongOutput').innerText = copy;
+  showToast('✨ 크몽 상위노출 원고 생성 완료!');
+}
+
+function renderFollowups() {
+  const name = document.getElementById('leadName').value.trim() || '대표님';
+  const biz = document.getElementById('leadBiz').value.trim() || '업종';
+  const url = document.getElementById('landingUrlInput').value.trim() || getClientLandingUrl();
+
+  const steps = [
+    {
+      day: '1회차 (문의 즉시 자동 발송)',
+      tag: '제안서 링크 전달',
+      msg: `안녕하세요 ${name}! CAPTAIN 양철배 AI 숏폼대행 본부입니다 😊\n\n문의 주신 [${biz}] 업종은 현재 인스타그램 릴스로 고객(DB) 문의가 가장 폭발적으로 터지는 황금 시장입니다.\n\n촬영·편집 부담 없이 월 고정 고객을 만드는 상세 제안서와 단가표를 아래 링크에 정리해 두었습니다!\n👉 ${url}\n\n확인해 보시고 편하실 때 "진행 문의" 한마디만 남겨주시면 바로 안내드리겠습니다!`
+    },
+    {
+      day: '2회차 (D+1 미응답 시 자동 추적)',
+      tag: '27만 조회 사례 증명',
+      msg: `${name}, 어제 보내드린 릴스 제안서 확인해 보셨을까요? 🙂\n\n실제로 저희가 관리 중인 [${biz}] 관련 계정에서 AI 떡상 대본 1편으로 조회수 27만, 문의 댓글 400건이 쏟아져 광고주분이 매달 자동 연장 중이십니다.\n\n전단지·키워드 광고비보다 훨씬 저렴한 비용으로 매달 고객이 스스로 찾아오는 구조를 만들어 드립니다.\n👉 제안서 다시 보기: ${url}`
+    },
+    {
+      day: '3회차 (D+3 미응답 시 자동 추적)',
+      tag: '무료 샘플 대본 1편 선물',
+      msg: `${name}, 바쁘실 텐데 잠깐만 확인해 주세요! 🎁\n\n[${biz}] 업종에서 지금 가장 조회수가 잘 나오는 50만 뷰 릴스 구조를 분석해 ${name} 전용 [무료 샘플 대본 1편]을 뽑아두었습니다.\n\n비용 전혀 없으니 "샘플 주세요"라고만 답장 주시면 카톡으로 바로 보내드리겠습니다! 😊`
+    },
+    {
+      day: '4회차 (D+5 미응답 시 자동 추적)',
+      tag: '이번 달 잔여 슬롯 마감 예고',
+      msg: `${name} 안녕하세요! CAPTAIN AI 숏폼대행 본부입니다.\n\n저희는 퀄리티 유지를 위해 매달 신규 광고주를 소수 정예로만 받고 있는데, 이번 달 [${biz}] 지역/업종 잔여 자리가 딱 2곳 남았습니다.\n\n경쟁 업체가 먼저 선점하기 전에 이번 달 시작을 원하시면 아래 링크에서 바로 신청해 주세요!\n👉 ${url}`
+    },
+    {
+      day: '5회차 (D+7 최종 자동 팔로업)',
+      tag: '촬영 X 원격 체험 최종 제안',
+      msg: `${name}, 마지막 안내드립니다! 🙏\n\n혹시 촬영이나 시간 때문에 망설이고 계신다면, 방문 촬영 없이 대표님이 편하실 때 3분만 찍어 보내시는 [스탠다드 월 100만 원 플랜]부터 가볍게 시작해 보실 수 있습니다.\n\n언제든 필요하실 때 편하게 연락 주세요! 항상 사업 번창하시길 응원합니다.\n👉 ${url}`
+    }
+  ];
+
+  const box = document.getElementById('followupList');
+  box.innerHTML = steps.map((s, i) => `
+    <div class="ref-item" style="cursor:default;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <div><span class="badge b-gold">${s.day}</span> <span class="badge b-blue">${s.tag}</span></div>
+        <button class="btn btn-green btn-sm" onclick="copyRaw(${i})">📋 카톡 복사</button>
+      </div>
+      <div id="fu-msg-${i}" style="font-size:12.5px;white-space:pre-wrap;color:#e2e8f0;background:#0a0f1a;padding:10px;border-radius:8px;">${s.msg}</div>
+    </div>
+  `).join('');
+}
+
+function copyRaw(idx) {
+  copyText('fu-msg-' + idx, (idx + 1) + '회차 자동 추적 카톡 메시지가 복사되었습니다!');
+}
+
+// ==================== 5. 시니어 떡상 채널 스튜디오 ====================
+function loadSeniorScript(type) {
+  const name = document.getElementById('seniorName').value.trim() || '캡틴 양철배';
+  const map = {
+    health: `[🔥 시니어 15만 팔로워 모델 · 건강/치과 30초 대본]
+
+[0~3초 | 스크롤 멈춤 오프닝 — 환한 미소로 카메라 정면]
+"치과 가셨을 때 원장님께 딱 이 한마디만 꼭 물어보세요!"
+
+[4~18초 | 핵심 내용]
+"안녕하세요, ${name}입니다.
+점심에 먹은 김치찌개 냄새가 양치를 해도 안 가신다면?
+치아 문제가 아니라 잇몸 속 치석과 혀 안쪽 세균 때문입니다.
+스케일링 받으실 때 '제 잇몸에 맞는 치간칫솔 사이즈가 몇 번인가요?' 딱 한 번만 물어보세요."
+
+[19~30초 | 마무리 & 팔로우 유도]
+"60대에도 치아 튼튼하게 지키는 진짜 생활 꿀팁,
+팔로우 눌러두시면 내일 더 좋은 정보로 찾아뵙겠습니다! 건강하세요!"`,
+
+    wisdom: `[💼 시니어 25년 경력 모델 · 인생/사업 35초 대본]
+
+[0~3초 | 스크롤 멈춤 오프닝 — 묵직하고 신뢰감 있는 목소리]
+"25년 동안 수많은 사장님들을 지켜보니, 돈 버는 사람은 딱 한 가지가 달랐습니다."
+
+[4~22초 | 핵심 내용]
+"안녕하세요, ${name}입니다.
+젊은 시절 저도 혼자 다 하려다 크게 고생한 적이 있습니다.
+진짜 큰돈 버는 사람들은 자기가 직접 발로 뛰는 게 아니라,
+'자동으로 고객이 찾아오는 시스템'을 먼저 깔아둡니다.
+지금 시대엔 그게 바로 AI와 30초 짧은 영상입니다."
+
+[23~35초 | 댓글 유도]
+"나이 들었다고 늦은 게 아닙니다. 지금 시작하면 가장 빠릅니다.
+응원하신다면 댓글에 [화이팅] 한마디 남겨주세요!"`,
+
+    sell: `[🍠 시니어 완판 모델 · 내 상품/특산물 직접 추천 30초 대본]
+
+[0~3초 | 스크롤 멈춤 오프닝 — 상품을 직접 들고]
+"제가 직접 먹어보고(써보고) 진짜 좋아서 자식들한테도 보낸 겁니다!"
+
+[4~20초 | 핵심 내용]
+"안녕하세요, ${name}입니다.
+요즘 인터넷에 과장 광고 너무 많죠?
+저는 제가 직접 써보고 100% 만족한 것만 소개합니다.
+이거 한 번 써보시면 왜 제가 추천하는지 단번에 아실 겁니다."
+
+[21~30초 | 구매 전환]
+"공동구매 특가로 딱 3일만 열어둡니다.
+댓글에 [링크]라고 남겨주시면 제가 바로 보내드릴게요!"`,
+
+    ai: `[🤖 시니어 AI 선구자 모델 · 반전 매력 35초 대본]
+
+[0~3초 | 스크롤 멈춤 오프닝 — 노트북/스마트폰 보여주며]
+"60대인 제가 촬영도 안 하고 AI로 클릭 5번 만에 매일 수익을 만듭니다."
+
+[4~22초 | 핵심 내용]
+"안녕하세요, ${name}입니다.
+'AI는 젊은 사람들만 하는 거 아니야?' 저도 처음엔 그렇게 생각했습니다.
+그런데 막상 해보니까 시니어한테 훨씬 유리합니다.
+우리한테는 25년 인생 경험이 있고, 어려운 편집과 기획은 AI가 10초 만에 다 해주기 때문입니다."
+
+[23~35초 | 팔로우 & 댓글 폭발]
+"저도 했는데 여러분은 더 잘하실 수 있습니다!
+방법이 궁금하시면 댓글에 [AI] 남겨주세요. 무료로 알려드리겠습니다!"`
+  };
+  document.getElementById('seniorScriptOut').innerText = map[type] || '';
+  showToast('👑 시니어 떡상 30초 대본이 생성되었습니다!');
+}
+
+// ==================== 6. 고객 신청 랜딩페이지 설정 & 공유 ====================
+function getClientLandingUrl() {
+  const base = window.location.href.split('?')[0];
+  return base + '?mode=client';
+}
+
+function updateLandingPreview() {
+  const ag = document.getElementById('cfgAgency').value.trim();
+  const ph = document.getElementById('cfgPhone').value.trim();
+  const kk = document.getElementById('cfgKakao').value.trim();
+  document.getElementById('lpAgencyDesc').innerText = ag + ' · 검증된 50만 떡상 알고리즘 100% 이식';
+  document.getElementById('lpPhoneBtn').href = 'tel:' + ph.replace(/[^0-9]/g, '');
+  document.getElementById('lpKakaoBtn').href = kk || 'https://open.kakao.com/';
+}
+
+function saveLandingConfig() {
+  const cfg = {
+    agency: document.getElementById('cfgAgency').value.trim(),
+    phone: document.getElementById('cfgPhone').value.trim(),
+    kakao: document.getElementById('cfgKakao').value.trim()
+  };
+  localStorage.setItem('captain_sf_cfg', JSON.stringify(cfg));
+  updateLandingPreview();
+  showToast('💾 캡틴 브랜드·연락처가 영구 저장되었습니다!');
+}
+
+function copyClientLandingLink() {
+  const url = getClientLandingUrl();
+  navigator.clipboard.writeText(url).then(() => showToast('🔗 고객 전용 신청 페이지 링크가 복사되었습니다!'));
+}
+
+function submitClientInquiry() {
+  const name = document.getElementById('inqName').value.trim();
+  const biz = document.getElementById('inqBiz').value.trim();
+  const phone = document.getElementById('inqPhone').value.trim();
+  const plan = document.getElementById('inqPlan').value;
+  if (!name || !phone) { showToast('성함/상호와 연락처를 입력해 주세요!'); return; }
+
+  const list = getCRM();
+  list.unshift({
+    id: Date.now(),
+    name: name + ' (' + phone + ')',
+    biz: biz || '일반업종',
+    plan: Number(plan),
+    steps: [true, false, false, false, false],
+    status: '문의접수'
+  });
+  saveCRM(list);
+  renderCRM();
+  document.getElementById('inqName').value = '';
+  document.getElementById('inqBiz').value = '';
+  document.getElementById('inqPhone').value = '';
+  alert(`✅ ${name}님, 릴스 대행 및 무료 샘플 대본 신청이 정상 접수되었습니다!\n담당자(CAPTAIN 양철배 본부)가 곧 연락드리겠습니다.`);
+}
+
+// ==================== 7. 수익 시뮬레이터 & 광고주 CRM ====================
+function calcSim() {
+  const n1 = Number(document.getElementById('simNoShoot').value) || 0;
+  const n2 = Number(document.getElementById('simShoot').value) || 0;
+  const outPct = Number(document.getElementById('simOutsource').value) || 0;
+  const extra = Number(document.getElementById('simExtra').value) || 0;
+
+  const agencyRev = n1 * 100 + n2 * 200;
+  const cost = Math.round(agencyRev * (outPct / 100));
+  const gross = agencyRev + extra;
+  const net = gross - cost;
+  const daily = Math.round(net / 30);
+
+  document.getElementById('simGross').innerText = gross.toLocaleString() + '만 원';
+  document.getElementById('simCost').innerText = '-' + cost.toLocaleString() + '만 원';
+  document.getElementById('simNet').innerText = net.toLocaleString() + '만 원';
+  document.getElementById('simDaily').innerText = daily.toLocaleString() + '만 원 / 일';
+}
+
+const DEFAULT_CRM = [
+  { id: 1, name: '천안 여우머리 헤어샵', biz: '미용실/헤어', plan: 200, steps: [true, true, true, true, true], status: '재계약' },
+  { id: 2, name: '천안 맥가이버 SD E&C', biz: '방수/시공', plan: 200, steps: [true, true, true, true, true], status: '계약완료' },
+  { id: 3, name: '강남 김OO 보험전문가', biz: '보험/재무', plan: 100, steps: [true, true, true, false, false], status: '추적중' },
+  { id: 4, name: '천안 OO치과의원', biz: '병원/치과', plan: 200, steps: [true, true, false, false, false], status: '문의접수' }
+];
+
+function getCRM() {
+  try {
+    const raw = localStorage.getItem('captain_sf_crm');
+    return raw ? JSON.parse(raw) : DEFAULT_CRM;
+  } catch { return DEFAULT_CRM; }
+}
+function saveCRM(list) { localStorage.setItem('captain_sf_crm', JSON.stringify(list)); }
+
+function addSampleLead() {
+  const name = document.getElementById('crmName').value.trim();
+  const biz = document.getElementById('crmBiz').value.trim();
+  const plan = Number(document.getElementById('crmPlan').value);
+  const status = document.getElementById('crmStatus').value;
+  if (!name) { showToast('광고주 상호/성함을 입력하세요!'); return; }
+  const list = getCRM();
+  list.unshift({ id: Date.now(), name, biz: biz || '일반', plan, steps: [true, false, false, false, false], status });
+  saveCRM(list);
+  document.getElementById('crmName').value = '';
+  document.getElementById('crmBiz').value = '';
+  renderCRM();
+  showToast('➕ 신규 광고주가 CRM에 등록되었습니다!');
+}
+
+function toggleStep(id, stepIdx) {
+  const list = getCRM();
+  const item = list.find(x => x.id === id);
+  if (item) {
+    item.steps[stepIdx] = !item.steps[stepIdx];
+    saveCRM(list);
+    renderCRM();
+  }
+}
+
+function changeStatus(id, val) {
+  const list = getCRM();
+  const item = list.find(x => x.id === id);
+  if (item) { item.status = val; saveCRM(list); renderCRM(); }
+}
+
+function deleteLead(id) {
+  const list = getCRM().filter(x => x.id !== id);
+  saveCRM(list);
+  renderCRM();
+  showToast('삭제되었습니다.');
+}
+
+function renderCRM() {
+  const list = getCRM();
+  const tb = document.getElementById('crmTableBody');
+  let confirmedTotal = 0;
+  tb.innerHTML = list.map(item => {
+    if (item.status === '계약완료' || item.status === '재계약') confirmedTotal += item.plan;
+    const dots = item.steps.map((done, i) =>
+      `<span class="step-dot ${done?'done':''}" onclick="toggleStep(${item.id}, ${i})" title="${i+1}회차 자동추적">${i+1}</span>`
+    ).join('');
+    return `
+      <tr>
+        <td><strong>${item.name}</strong></td>
+        <td><span class="badge b-blue">${item.biz}</span></td>
+        <td><strong>월 ${item.plan}만 원</strong></td>
+        <td>${dots}</td>
+        <td>
+          <select onchange="changeStatus(${item.id}, this.value)" style="padding:5px 8px;font-size:12px;width:auto;">
+            <option ${item.status==='문의접수'?'selected':''}>문의접수</option>
+            <option ${item.status==='추적중'?'selected':''}>추적중</option>
+            <option ${item.status==='계약완료'?'selected':''}>계약완료</option>
+            <option ${item.status==='재계약'?'selected':''}>재계약</option>
+          </select>
+        </td>
+        <td><button class="btn btn-red btn-sm" onclick="deleteLead(${item.id})">삭제</button></td>
+      </tr>
+    `;
+  }).join('');
+  document.getElementById('crmTotalBar').innerText = `💰 현재 확정 월 고정 매출: ${confirmedTotal.toLocaleString()}만 원 (외주비 25% 제외 순수익 약 ${Math.round(confirmedTotal*0.75).toLocaleString()}만 원)`;
+}
+
+function exportCRM() {
+  const list = getCRM();
+  const rows = [['광고주','업종','월단가(만원)','추적횟수','상태']];
+  list.forEach(x => rows.push([x.name, x.biz, x.plan, x.steps.filter(Boolean).length + '/5', x.status]));
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+  a.download = 'CAPTAIN_숏폼대행_CRM.csv';
+  a.click();
+}
+
+// ==================== 8. PWA 1초 설치 & 초기화 ====================
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+function installPWA() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+  } else {
+    alert('📱 홈 화면 1초 설치 방법:\n\n• 안드로이드(크롬): 우측 상단 점 3개(⋮) → [홈 화면에 추가 / 앱 설치]\n• 아이폰(사파리): 하단 공유(↑) 버튼 → [홈 화면에 추가]\n• 카톡에서 열었을 때: 우측 하단(⋮) → [다른 브라우저로 열기] 후 설치!');
+  }
+}
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+// 초기 실행
+(function init() {
+  // 저장된 설정 복원
+  try {
+    const saved = JSON.parse(localStorage.getItem('captain_sf_cfg') || 'null');
+    if (saved) {
+      if (saved.agency) document.getElementById('cfgAgency').value = saved.agency;
+      if (saved.phone) document.getElementById('cfgPhone').value = saved.phone;
+      if (saved.kakao) document.getElementById('cfgKakao').value = saved.kakao;
+    }
+  } catch {}
+  updateLandingPreview();
+  document.getElementById('landingUrlInput').value = getClientLandingUrl();
+  renderReferences();
+  renderFollowups();
+  calcSim();
+  renderCRM();
+
+  // 고객 전용 모드 (?mode=client)
+  if (new URLSearchParams(location.search).get('mode') === 'client') {
+    document.body.classList.add('client-mode');
+    switchTab('landing');
+  }
+})();
+</script>
+</body>
+</html>
